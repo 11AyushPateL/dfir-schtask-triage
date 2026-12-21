@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schtask-triage"
+version = "1.0.0"
+description = "Rank exported Windows Scheduled Task XML files with explainable DFIR indicators."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ayush Patel" }]
+keywords = ["dfir", "forensics", "schtasks", "persistence", "incident-response", "windows"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+schtask-triage = "schtask_triage.cli:main"
+
+[tool.setuptools]
+packages = ["schtask_triage"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
